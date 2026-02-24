@@ -1,0 +1,315 @@
+Here is a plan give me a hld, lld and arch design for it. output in design.md
+After that create the code using the design.
+
+Create a full stack web application for an Employee Office Seat Booking System. 
+The application should be simple, clean UI, and use easy technologies: 
+Frontend: HTML, CSS, Vanilla JavaScript (no React) 
+Backend: Node.js with Express 
+Database: MongoDB (Mongoose) 
+Authentication: Simple login with email & password (no JWT, use session or basic token)
+
+🎯 CORE REQUIREMENT 
+Office has: 
+Total seats per day = 50
+Fixed employees = 40 
+Flexible seats = 10 
+Employees are divided into: 
+Group A 
+Group B 
+
+📅 WORKING SCHEDULE LOGIC 
+The schedule works in 2-week rotation. 
+
+Week 1 
+Group A → Monday, Tuesday, Wednesday (working days) 
+Group B → Thursday, Friday (working days) 
+
+Week 2 
+Group A → Thursday, Friday 
+Group B → Monday, Tuesday, Wednesday
+ 
+Then the cycle repeats. 
+The system should automatically detect current week number and assign working days.
+ 
+👤 USER FLOW
+Login Page 
+
+Fields: 
+Name 
+Email
+Password
+
+Select Group → A or B (dropdown)
+
+On login: 
+Save user in MongoDB if not exists
+Redirect to Dashboard
+ 
+🖥️ DASHBOARD FEATURES
+After login show:
+1. User Info
+Name
+Group (A or B)
+Current week number
+Working days for this week (auto calculated)
+ 
+2. Weekly Seat View (Monday to Friday cards)
+Each day card must show:
+Day name
+Is it:
+Working day
+Non-working day
+Available seats for that day
+
+Buttons: 
+✅ Book Seat
+🔓 Release Seat
+❌ Not allowed (if rules fail)
+🧠 BOOKING RULES
+
+Working Day Booking 
+If it is the employee’s working day:
+They can book from 40 reserved seats
+If they release → seat increases in available pool
+Non-Working Day Booking (Flex Booking)
+
+If it is NOT their working day:
+They can book only from flexible seats
+Flexible seats = 10 + released seats
+Release Seat
+ 
+If user releases: 
+Their booking status becomes RELEASED
+Available seats increase by 1
+
+🗄️ DATABASE DESIGN (MONGODB)
+Users Collection
+{
+  name,
+  email,
+  password,
+  group: "A" | "B"
+}
+Bookings Collection
+ 
+One document per user per date
+ 
+{
+  userId,
+  date,
+  status: "BOOKED" | "RELEASED",
+  seatType: "REGULAR" | "FLEX"
+}
+DailySeats Collection
+ 
+Tracks seat count per day
+ 
+{
+  date,
+  totalSeats: 50,
+  regularBooked: Number,
+  flexBooked: Number,
+  releasedSeats: Number,
+  availableFlexSeats: 10 + releasedSeats
+}
+⚙️ BACKEND API ROUTES
+Auth
+ 
+POST /login → login or register user
+GET /me → return logged user
+ 
+Schedule
+ 
+GET /schedule → return working days based on group & week number
+ 
+Seats
+ 
+GET /seats/:date → return available seats + booking status for user
+ 
+Booking
+ 
+POST /book
+Body: { date }
+ 
+Logic:
+ 
+Prevent double booking
+ 
+Check working day → use regular seat
+ 
+Non-working day → use flex seat
+ 
+Check seat availability
+ 
+Release
+ 
+POST /release
+Body: { date }
+ 
+Logic:
+ 
+Change booking to RELEASED
+ 
+Increase available flex seats
+ 
+🎨 UI REQUIREMENTS
+Layout
+ 
+Simple professional layout:
+ 
+Top Navbar
+ 
+App title: “Office Seat Booking”
+ 
+User name
+ 
+Logout button
+ 
+Dashboard Section
+User Info Card
+ 
+Shows:
+ 
+Name
+ 
+Group
+ 
+Current week
+ 
+Working days
+ 
+Weekly Grid (5 cards)
+ 
+Cards for:
+ 
+Monday
+ 
+Tuesday
+ 
+Wednesday
+ 
+Thursday
+ 
+Friday
+ 
+Each card shows:
+ 
+Example:
+Monday
+Working Day / Non-working Day
+Available Seats: 12
+ 
+Buttons:
+[Book Seat]
+[Release Seat]
+ 
+🎨 COLOR RULES
+ 
+Green → seats available
+ 
+Red → full
+ 
+Grey → booking not allowed
+ 
+🧩 PROJECT STRUCTURE
+project-root/
+│
+├── backend/
+│   ├── models/
+│   │   ├── User.js
+│   │   ├── Booking.js
+│   │   └── DailySeat.js
+│   ├── routes/
+│   │   ├── auth.js
+│   │   ├── booking.js
+│   │   └── schedule.js
+│   ├── controllers/
+│   ├── middleware/
+│   └── server.js
+│
+├── frontend/
+│   ├── login.html
+│   ├── dashboard.html
+│   ├── style.css
+│   └── script.js
+🔄 FRONTEND FUNCTIONALITY
+ 
+Use fetch API to call backend.
+ 
+On dashboard load:
+ 
+Call /me
+ 
+Call /schedule
+ 
+Call /seats for each weekday
+ 
+Render cards dynamically
+ 
+When user clicks:
+ 
+Book → call /book
+ 
+Release → call /release
+ 
+Update UI instantly
+ 
+🔐 VALIDATIONS
+ 
+User cannot book more than one seat per day
+ 
+Cannot book if seats full
+ 
+Cannot book regular seat on non-working day
+ 
+Cannot book flex seat if none available
+ 
+🧪 DEMO DATA
+ 
+Create:
+ 
+5 sample users in Group A
+ 
+5 sample users in Group B
+ 
+Pre-create DailySeats for current week (Mon–Fri)
+ 
+🚀 OUTPUT REQUIREMENT
+ 
+Generate:
+ 
+Full backend code with Express & Mongoose
+ 
+MongoDB schemas
+ 
+All API routes
+ 
+Frontend HTML, CSS, JS
+ 
+Working booking logic
+ 
+Clean UI
+ 
+The project must run with:
+ 
+Backend:
+ 
+npm install
+node server.js
+ 
+Frontend:
+Open login.html in browser
+ 
+⭐ IMPORTANT
+ 
+Keep code:
+ 
+Simple
+ 
+Well structured
+ 
+Commented
+ 
+Beginner friendly
+ 
+Fully working end-to-end

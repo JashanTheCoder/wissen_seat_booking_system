@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Wissen Seat Booking System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-content">
+      <h1 class="nav-title">Wissen Seat Booking</h1>
+      <div class="nav-right">
+        <span id="userName" class="user-name">Loading...</span>
+        <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Dashboard -->
+  <main class="dashboard">
+    <!-- User Info Card -->
+    <section class="user-card">
+      <h2>User Information</h2>
+      <div class="user-info">
+        <div class="info-item">
+          <span class="info-label">Name:</span>
+          <span id="userNameFull" class="info-value">-</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Group:</span>
+          <span id="userGroup" class="info-value">-</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Current Week:</span>
+          <span id="weekNumber" class="info-value">-</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Working Days:</span>
+          <span id="workingDays" class="info-value">-</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly Grid -->
+    <section class="weekly-section">
+      <h2>Weekly Seat Booking</h2>
+      <div id="weeklyGrid" class="weekly-grid">
+        <!-- Day cards will be rendered here -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Notification Toast -->
+  <div id="notification" class="notification"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 Wissen Technology. All rights reserved.</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
